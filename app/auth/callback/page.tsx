@@ -27,6 +27,12 @@ export default function AuthCallbackPage() {
         return;
       }
       try {
+        // Password-reset links carry type=recovery (in the query for PKCE,
+        // in the hash for the implicit flow). A recovery session is not a
+        // normal sign-in — it goes to the page where the new password is set.
+        const queryType = new URLSearchParams(window.location.search).get("type");
+        const hashType = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("type");
+        const isRecovery = queryType === "recovery" || hashType === "recovery";
         // PKCE flow (?code=...) — exchange the code for a session.
         const code = new URLSearchParams(window.location.search).get("code");
         if (code) {
@@ -38,7 +44,7 @@ export default function AuthCallbackPage() {
         const { data, error } = await sb.auth.getSession();
         if (error) throw error;
         if (data.session?.user) {
-          router.push("/app");
+          router.push(isRecovery ? "/auth/reset-password" : "/app");
           return;
         }
         setFailed(true);
@@ -55,15 +61,15 @@ export default function AuthCallbackPage() {
   }, [router]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-ink via-[#221040] to-ink px-4">
+    <div className="flex min-h-screen items-center justify-center bg-paper px-4">
       <div className="glass w-full max-w-md rounded-3xl p-8 text-center">
         <Link href="/" className="text-xl font-black">
           Prune<span className="grad-text">SEO</span>
         </Link>
         <h1 className="mt-4 text-2xl font-black">{failed ? "Email not confirmed" : "Confirming your email…"}</h1>
-        <p className={`mt-3 text-sm ${failed ? "text-rose-300" : "text-violet-300"}`}>{msg}</p>
+        <p className={`mt-3 text-sm ${failed ? "text-rose-700" : "text-moss"}`}>{msg}</p>
         {!connected && (
-          <p className="mt-3 rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-200">
+          <p className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
             Supabase is not connected on this site yet.
           </p>
         )}
@@ -72,7 +78,7 @@ export default function AuthCallbackPage() {
             <Link href="/login" className="grad-btn rounded-full py-3 font-bold">
               Go to log in
             </Link>
-            <Link href="/signup" className="font-bold text-fuchsia-300">
+            <Link href="/signup" className="font-bold text-clay-deep">
               Sign up again
             </Link>
           </div>

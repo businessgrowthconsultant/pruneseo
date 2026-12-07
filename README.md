@@ -23,15 +23,34 @@ canonical, viewport, Open Graph, charset, favicon, robots meta. Every number com
 the fetched page. Invalid URLs, unreachable sites, timeouts and non-HTML links return an
 honest error — never a made-up score. No API key, no paid service.
 
+## Design — Maya Web Studio look (reference design Md picked)
+
+Pale blue page (`#F2F8FF`), warm cream bands (`#FFF9EC`), navy text (`#0E2A47`),
+bright blue pill buttons (`#2563EB`), sunny yellow accents (`#FFC531`), Caveat
+script words for the cheerful headline accents, dark navy footer. No purple /
+violet / indigo anywhere. Dispositions read clearly on the light background:
+Keep forest green, Enrich amber, Merge teal, Redirect sky blue, Noindex/Draft
+warm grey, Delete red.
+
 ## Real login — Supabase Auth
 
-`/login` and `/signup` use real Supabase Auth (email + password). When the Supabase env
+`/login` and `/signup` use real Supabase Auth (email + password, plus
+**Continue with Google** via `supabase.auth.signInWithOAuth`). When the Supabase env
 vars are missing, both pages say so honestly — "Login is not connected yet" — and the
 buttons are disabled. No demo account, no fake logged-in user, ever. When Supabase is
 connected, a signed-in user sees their own audit history on the dashboard (`/app`),
 and each audit they run is saved to the `public.audits` table (see `supabase/schema.sql`).
 Run the schema in the Supabase SQL editor to create that table. Audits run without
 logging in are never stored.
+
+- **Forgot password** — `/forgot-password` sends a Supabase reset email; the link goes
+  to `/auth/callback`, which hands a recovery session to `/auth/reset-password`, where
+  the new password is set. Expired/used links show a plain error and a fresh-link button.
+- **Google sign-in needs the Google provider enabled** in Supabase Auth settings
+  (Authentication → Providers → Google, with a Google Cloud OAuth client). Until that
+  is enabled, the button shows Supabase's plain error ("provider is not enabled") —
+  it is not claimed to work end-to-end. The trial day shown in the app header and
+  dashboard is counted from the real account signup date, never hardcoded.
 
 ## Run it
 

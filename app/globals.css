@@ -2,15 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * PruneSEO — Maya Web Studio look.
+ * Pale blue page, warm cream bands, navy text, bright blue pill buttons,
+ * sunny yellow accents, Caveat script words. No purple anywhere.
+ */
 html { scroll-behavior: smooth; }
-body { background: #1a0b2e; color: #f3efff; font-family: Inter, system-ui, sans-serif; }
-::selection { background: #a855f7; color: #fff; }
-.glass { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(12px); }
-.glass-strong { background: rgba(45,27,78,.75); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(14px); }
-.grad-text { background: linear-gradient(90deg,#c084fc,#e879f9,#818cf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.grad-btn { background: linear-gradient(90deg,#7c3aed,#c026d3); }
-.grad-btn:hover { background: linear-gradient(90deg,#8b5cf6,#d946ef); }
-input, select, textarea { color-scheme: dark; }
+body { background: #F2F8FF; color: #0E2A47; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+::selection { background: #FFC531; color: #0E2A47; }
+.glass { background: #FFFFFF; border: 1px solid #DCE6F2; box-shadow: 0 1px 3px rgba(14, 42, 71, .06), 0 10px 28px rgba(14, 42, 71, .05); }
+.glass-strong { background: #FFFFFF; border: 1px solid #DCE6F2; box-shadow: 0 16px 40px rgba(14, 42, 71, .14); }
+/* Brand wordmark accent — solid bright blue, like Maya's blue headline words. */
+.grad-text { background: none; -webkit-text-fill-color: #2563EB; color: #2563EB; }
+/* Primary pill button — solid bright blue, white text. */
+.grad-btn { background: #2563EB; color: #fff; }
+.grad-btn:hover { background: #1D4ED8; }
+/* Sunny yellow pill button — for the popular plan and sunny accents. */
+.btn-sun { background: #FFC531; color: #0E2A47; }
+.btn-sun:hover { background: #F5B81F; }
+/* Handwritten script words, Maya style — big, loose, cheerful. */
+.script { font-family: var(--font-script), "Segoe Script", "Bradley Hand", cursive; font-weight: 700; line-height: 1; }
+.script-sun { color: #E9A319; }
+.script-blue { color: #2563EB; }
+input, select, textarea { color-scheme: light; }
+input:focus, select:focus, textarea:focus { border-color: #2563EB; }
 @media print {
   body { background: #fff !important; color: #111 !important; }
   .no-print { display: none !important; }

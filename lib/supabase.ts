@@ -29,6 +29,45 @@ export async function signOutUser(): Promise<void> {
   if (sb) await sb.auth.signOut();
 }
 
+/**
+ * Continue with Google (Supabase OAuth). Returns an error message, or null
+ * when the browser is being sent to Google. The Google provider must be
+ * enabled in Supabase Auth settings — if it is not, Supabase returns an
+ * error like "provider is not enabled" and we show it plainly instead of
+ * pretending the sign-in worked.
+ */
+export async function signInWithGoogle(): Promise<string | null> {
+  const sb = getSupabase();
+  if (!sb) return "Google sign-in is not connected yet — Supabase is not set up on this site.";
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${window.location.origin}/auth/callback` },
+  });
+  return error ? error.message : null;
+}
+
+/**
+ * Send a password-reset email. The link in the email goes to
+ * /auth/callback, which hands a recovery session to /auth/reset-password.
+ * Returns an error message, or null when the email was accepted.
+ */
+export async function sendPasswordReset(email: string): Promise<string | null> {
+  const sb = getSupabase();
+  if (!sb) return "Password reset is not connected yet — Supabase is not set up on this site.";
+  const { error } = await sb.auth.resetPasswordForEmail(email, {
+    redirectTo: `${window.location.origin}/auth/callback`,
+  });
+  return error ? error.message : null;
+}
+
+/** Set a new password for the user signed in via a recovery link. */
+export async function updatePassword(password: string): Promise<string | null> {
+  const sb = getSupabase();
+  if (!sb) return "Password reset is not connected yet — Supabase is not set up on this site.";
+  const { error } = await sb.auth.updateUser({ password });
+  return error ? error.message : null;
+}
+
 export interface SavedAudit {
   id: string;
   user_id: string;

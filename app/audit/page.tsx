@@ -9,9 +9,9 @@ import { getCurrentUser, isSupabaseConfigured, saveAudit } from "../../lib/supab
 type SaveState = "idle" | "saving" | "saved" | "table-missing" | "not-signed-in" | "error";
 
 function statusPill(status: string) {
-  if (status === "pass") return "border-emerald-400/40 bg-emerald-500/10 text-emerald-300";
-  if (status === "warning") return "border-amber-400/40 bg-amber-400/10 text-amber-300";
-  return "border-rose-400/40 bg-rose-500/10 text-rose-300";
+  if (status === "pass") return "border-emerald-300 bg-emerald-50 text-emerald-700";
+  if (status === "warning") return "border-amber-300 bg-amber-50 text-amber-700";
+  return "border-rose-300 bg-rose-50 text-rose-700";
 }
 
 function statusLabel(status: string) {
@@ -22,7 +22,7 @@ function statusLabel(status: string) {
 
 function scoreColor(score: number) {
   if (score >= 90) return "#10b981";
-  if (score >= 75) return "#84cc16";
+  if (score >= 75) return "#65A30D";
   if (score >= 60) return "#f59e0b";
   if (score >= 40) return "#f97316";
   return "#f43f5e";
@@ -111,14 +111,14 @@ export default function AuditPage() {
   const warnings = result?.checks.filter((c) => c.status === "warning") ?? [];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-ink via-[#221040] to-ink">
+    <div className="min-h-screen bg-paper">
       <SiteNav />
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <p className="text-center text-sm font-bold uppercase tracking-widest text-fuchsia-300">Free website audit — real, live check</p>
+        <p className="text-center text-sm font-bold uppercase tracking-widest text-clay-deep">Free website audit — real, live check</p>
         <h1 className="mx-auto mt-2 max-w-3xl text-center text-3xl font-black sm:text-5xl">
           Audit any website. <span className="grad-text">Get a real score.</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-center text-violet-200">
+        <p className="mx-auto mt-4 max-w-2xl text-center text-moss">
           Paste any website link. We fetch that live page and check its title, meta description,
           headings, images, links and more — then give it a score out of 100 with plain-English fixes.
           No demo data. Every number comes from the page itself.
@@ -136,26 +136,26 @@ export default function AuditPage() {
               autoCapitalize="off"
               autoCorrect="off"
               placeholder="https://example.com"
-              className="flex-1 rounded-full border border-white/15 bg-white/5 px-4 py-3 outline-none placeholder:text-violet-300 focus:border-fuchsia-400"
+              className="flex-1 rounded-full border border-sand bg-white px-4 py-3 outline-none placeholder:text-moss/60 focus:border-clay"
             />
-            <button type="submit" disabled={busy} className="grad-btn rounded-full px-7 py-3 font-bold shadow-lg shadow-fuchsia-900/50 disabled:opacity-50">
+            <button type="submit" disabled={busy} className="grad-btn rounded-full px-7 py-3 font-bold shadow-lg shadow-pine/25 disabled:opacity-50">
               {busy ? "Auditing…" : "🔍 Audit this site"}
             </button>
           </div>
-          <p className="mt-2 text-xs text-violet-300">
+          <p className="mt-2 text-xs text-moss">
             Try: example.com · nurnoby.com · wikipedia.org — or paste any link you want.
           </p>
           {error && (
-            <p role="alert" className="mt-3 rounded-xl border border-rose-400/40 bg-rose-500/10 p-3 text-sm text-rose-200">{error}</p>
+            <p role="alert" className="mt-3 rounded-xl border border-rose-300 bg-rose-50 p-3 text-sm text-rose-700">{error}</p>
           )}
         </form>
 
         {busy && (
           <div className="glass mx-auto mt-6 max-w-3xl rounded-3xl p-6 text-center" aria-live="polite">
             <p className="text-lg font-bold">Fetching the live page…</p>
-            <p className="mt-1 text-sm text-violet-300">This usually takes a few seconds. Slow sites can take up to 10 seconds.</p>
-            <div className="mx-auto mt-4 h-2 max-w-md overflow-hidden rounded-full bg-white/10">
-              <div className="h-full w-1/3 animate-pulse bg-gradient-to-r from-violet-500 to-fuchsia-500" />
+            <p className="mt-1 text-sm text-moss">This usually takes a few seconds. Slow sites can take up to 10 seconds.</p>
+            <div className="mx-auto mt-4 h-2 max-w-md overflow-hidden rounded-full bg-pine/10">
+              <div className="h-full w-1/3 animate-pulse bg-pine" />
             </div>
           </div>
         )}
@@ -165,30 +165,30 @@ export default function AuditPage() {
             {/* Score + facts */}
             <div className="glass rounded-3xl p-6 sm:p-8">
               <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
-                <div className="relative flex h-36 w-36 shrink-0 items-center justify-center rounded-full" style={{ background: `conic-gradient(${scoreColor(result.score)} ${result.score * 3.6}deg, rgba(255,255,255,.12) 0deg)` }}>
-                  <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full bg-[#1a0b2e]">
+                <div className="relative flex h-36 w-36 shrink-0 items-center justify-center rounded-full" style={{ background: `conic-gradient(${scoreColor(result.score)} ${result.score * 3.6}deg, rgba(30,77,56,.15) 0deg)` }}>
+                  <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white">
                     <span className="text-4xl font-black">{result.score}</span>
-                    <span className="text-xs text-violet-300">/ 100 · Grade {result.grade}</span>
+                    <span className="text-xs text-moss">/ 100 · Grade {result.grade}</span>
                   </div>
                 </div>
                 <div className="min-w-0 flex-1 text-center sm:text-left">
                   <h2 className="break-all text-xl font-black sm:text-2xl">{result.url}</h2>
-                  <p className="mt-1 text-violet-200">{result.gradeLabel}</p>
-                  <p className="mt-2 text-sm text-violet-300">
+                  <p className="mt-1 text-moss">{result.gradeLabel}</p>
+                  <p className="mt-2 text-sm text-moss">
                     Audited just now · Fetched in {(result.fetchMs / 1000).toFixed(1)}s · HTTP {result.status} · {fmtBytes(result.htmlBytes)}
                     {result.redirected ? ` · Redirected from ${result.requestedUrl}` : ""}
                   </p>
-                  {result.title && <p className="mt-2 break-words text-sm"><span className="font-bold text-violet-300">Title: </span>{result.title}</p>}
+                  {result.title && <p className="mt-2 break-words text-sm"><span className="font-bold text-moss">Title: </span>{result.title}</p>}
                   <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
-                    <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold">{result.wordCount.toLocaleString()} words</span>
-                    <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold">{result.h1Count} H1 · {result.h2Count} H2 · {result.h3Count} H3</span>
-                    <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold">{result.imagesTotal} images · {result.imagesMissingAlt} missing alt</span>
-                    <span className="rounded-full bg-white/5 px-3 py-1 text-xs font-semibold">{result.internalLinks} internal links · {result.externalLinks} external</span>
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold">{result.wordCount.toLocaleString()} words</span>
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold">{result.h1Count} H1 · {result.h2Count} H2 · {result.h3Count} H3</span>
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold">{result.imagesTotal} images · {result.imagesMissingAlt} missing alt</span>
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold">{result.internalLinks} internal links · {result.externalLinks} external</span>
                   </div>
-                  <p className="mt-3 text-xs text-violet-400">
-                    {saveState === "saved" && <>✓ Saved to your audit history ({userEmail}). <Link href="/app" className="font-bold text-fuchsia-300">See my audits →</Link></>}
+                  <p className="mt-3 text-xs text-moss">
+                    {saveState === "saved" && <>✓ Saved to your audit history ({userEmail}). <Link href="/app" className="font-bold text-clay-deep">See my audits →</Link></>}
                     {saveState === "saving" && "Saving to your audit history…"}
-                    {saveState === "not-signed-in" && <>Not saved to any history — <Link href="/login" className="font-bold text-fuchsia-300">log in</Link> to keep your audits.</>}
+                    {saveState === "not-signed-in" && <>Not saved to any history — <Link href="/login" className="font-bold text-clay-deep">log in</Link> to keep your audits.</>}
                     {saveState === "table-missing" && "Not saved: the audits table is not set up in Supabase yet — run supabase/schema.sql in the Supabase SQL editor."}
                     {saveState === "error" && "This audit could not be saved to your history, but the result above is still real."}
                   </p>
@@ -198,28 +198,28 @@ export default function AuditPage() {
 
             {/* Issues first */}
             {result.issues.length > 0 && (
-              <div className="mt-6 rounded-3xl border border-amber-400/30 bg-amber-400/5 p-6">
+              <div className="mt-6 rounded-3xl border border-amber-300 bg-amber-50 p-6">
                 <h2 className="text-xl font-black">What to fix first ({result.issues.length})</h2>
                 <ol className="mt-3 list-decimal space-y-2 pl-5">
                   {result.issues.map((c) => (
                     <li key={c.id} className="text-sm leading-relaxed">
-                      <b>{c.label}</b> — {c.fix} <span className="text-violet-300">({c.value})</span>
+                      <b>{c.label}</b> — {c.fix} <span className="text-moss">({c.value})</span>
                     </li>
                   ))}
                 </ol>
               </div>
             )}
             {result.issues.length === 0 && (
-              <div className="mt-6 rounded-3xl border border-emerald-400/30 bg-emerald-500/10 p-6">
+              <div className="mt-6 rounded-3xl border border-emerald-400/30 bg-emerald-50 p-6">
                 <h2 className="text-xl font-black">Nothing to fix 🎉</h2>
-                <p className="mt-1 text-sm text-emerald-200">Every check passed on this page.</p>
+                <p className="mt-1 text-sm text-emerald-800">Every check passed on this page.</p>
               </div>
             )}
 
             {/* Full breakdown */}
             <div className="mt-6">
               <h2 className="text-xl font-black">Full check breakdown</h2>
-              <p className="mt-1 text-sm text-violet-300">{failed.length} failed · {warnings.length} warnings · {result.checks.length - failed.length - warnings.length} passed — out of {result.checks.length} checks.</p>
+              <p className="mt-1 text-sm text-moss">{failed.length} failed · {warnings.length} warnings · {result.checks.length - failed.length - warnings.length} passed — out of {result.checks.length} checks.</p>
               <ul className="mt-4 space-y-3">
                 {result.checks.map((c) => (
                   <li key={c.id} className="glass rounded-2xl p-4 sm:p-5">
@@ -227,20 +227,20 @@ export default function AuditPage() {
                       <p className="font-bold">{c.label}</p>
                       <span className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${statusPill(c.status)}`}>{statusLabel(c.status)} · {c.points}/{c.maxPoints} pts</span>
                     </div>
-                    <p className="mt-1 text-sm text-violet-200">{c.detail}</p>
-                    <p className="mt-1 text-sm"><span className="font-semibold text-violet-300">Value: </span>{c.value}</p>
-                    {c.status !== "pass" && <p className="mt-1 text-sm text-amber-200"><span className="font-semibold">Fix: </span>{c.fix}</p>}
+                    <p className="mt-1 text-sm text-moss">{c.detail}</p>
+                    <p className="mt-1 text-sm"><span className="font-semibold text-moss">Value: </span>{c.value}</p>
+                    {c.status !== "pass" && <p className="mt-1 text-sm text-amber-800"><span className="font-semibold">Fix: </span>{c.fix}</p>}
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              <button onClick={() => void runAudit(result.url)} disabled={busy} className="rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-bold disabled:opacity-50">↻ Audit again</button>
-              <Link href="/demo" className="rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-bold">See the catalog demo →</Link>
-              <Link href="/pricing" className="rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-bold">See pricing →</Link>
+              <button onClick={() => void runAudit(result.url)} disabled={busy} className="rounded-full border border-sand bg-white px-5 py-2.5 text-sm font-bold disabled:opacity-50">↻ Audit again</button>
+              <Link href="/demo" className="rounded-full border border-sand bg-white px-5 py-2.5 text-sm font-bold">See the catalog demo →</Link>
+              <Link href="/pricing" className="rounded-full border border-sand bg-white px-5 py-2.5 text-sm font-bold">See pricing →</Link>
             </div>
-            <p className="mt-4 text-center text-xs text-violet-400">
+            <p className="mt-4 text-center text-xs text-moss">
               Real audit — fetched live from {result.url}. This page uses no demo data. Scores only cover this one page, not the whole site.
             </p>
           </div>
@@ -255,7 +255,7 @@ export default function AuditPage() {
             ].map((c) => (
               <div key={c.t} className="glass rounded-3xl p-5">
                 <h3 className="font-bold">{c.t}</h3>
-                <p className="mt-1 text-sm text-violet-200">{c.d}</p>
+                <p className="mt-1 text-sm text-moss">{c.d}</p>
               </div>
             ))}
           </div>

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { Caveat } from "next/font/google";
 import "./globals.css";
 import { PruneProvider } from "../lib/store";
+
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-script", weight: ["600", "700"] });
 
 export const metadata: Metadata = {
   title: "PruneSEO — Find Dead Products, Keep What Ranks | Shopify + WooCommerce",
@@ -9,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={caveat.variable}>
       <body>
         <PruneProvider>{children}</PruneProvider>
       </body>

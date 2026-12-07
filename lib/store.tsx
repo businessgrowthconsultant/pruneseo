@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { DEMO_PRODUCTS, DEMO_STORES, scaleProduct, type DemoProduct, type DemoStore } from "./demo-data";
 import { computeAll, type Disposition, type DispositionResult } from "./disposition";
 
@@ -13,6 +13,8 @@ export interface HistoryEntry {
   productName: string;
   detail: string;
   undoable: boolean;
+  /** The exact product ids this entry applied — undo reverts exactly these, nothing else. */
+  productIds: string[];
 }
 
 export interface Connection {
@@ -74,9 +76,11 @@ export function PruneProvider({ children }: { children: React.ReactNode }) {
   const [demoSession, setDemoSession] = useState(false);
   const [checkoutPlan, setCheckoutPlan] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const scanTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     setStoreId(load("pruneseo-store", "northwind"));
+    setApproved(new Set(load<string[]>("pruneseo-approved", [])));
     setApplied(load("pruneseo-applied", {}));
     setHistory(load("pruneseo-history", []));
     setLastScanAt(load("pruneseo-lastscan", "—"));
@@ -84,9 +88,11 @@ export function PruneProvider({ children }: { children: React.ReactNode }) {
     setAgencyName(load("pruneseo-agency", "Your Agency"));
     setDemoSession(load("pruneseo-demo-session", false));
     setHydrated(true);
+    return () => { scanTimers.current.forEach((t) => clearTimeout(t)); };
   }, []);
 
   useEffect(() => { if (hydrated) localStorage.setItem("pruneseo-store", JSON.stringify(storeId)); }, [storeId, hydrated]);
+  useEffect(() => { if (hydrated) localStorage.setItem("pruneseo-approved", JSON.stringify(Array.from(approved))); }, [approved, hydrated]);
   useEffect(() => { if (hydrated) localStorage.setItem("pruneseo-applied", JSON.stringify(applied)); }, [applied, hydrated]);
   useEffect(() => { if (hydrated) localStorage.setItem("pruneseo-history", JSON.stringify(history)); }, [history, hydrated]);
   useEffect(() => { if (hydrated) localStorage.setItem("pruneseo-lastscan", JSON.stringify(lastScanAt)); }, [lastScanAt, hydrated]);
@@ -98,8 +104,8 @@ export function PruneProvider({ children }: { children: React.ReactNode }) {
   const products = useMemo(() => DEMO_PRODUCTS.map((p) => scaleProduct(p, store.multiplier)), [store]);
   const results = useMemo(() => computeAll(products), [products]);
 
-  const pushHistory = (action: string, productName: string, detail: string) =>
-    setHistory((h) => [{ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, time: new Date().toLocaleString(), action, productName, detail, undoable: true }, ...h].slice(0, 200));
+  const pushHistory = (action: string, productName: string, detail: string, productIds: string[] = [], undoable = true) =>
+    setHistory((h) => [{ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, time: new Date().toLocaleString(), action, productName, detail, undoable, productIds }, ...h].slice(0, 200));
 
   const value: PruneState = {
     store,
@@ -113,55 +119,71 @@ export function PruneProvider({ children }: { children: React.ReactNode }) {
     applied,
     applyApproved: () => {
       const next = { ...applied };
+      const ids: string[] = [];
       const names: string[] = [];
       approved.forEach((id) => {
         const r = results.get(id);
         if (!r || r.disposition === "Delete") return; // Delete is never bulk-applied
         next[id] = r.disposition;
+        ids.push(id);
         names.push(products.find((p) => p.id === id)?.name ?? id);
-        pushHistory(`Applied: ${r.disposition}`, products.find((p) => p.id === id)?.name ?? id, `Approved action applied to ${r.disposition}.`);
       });
+      if (ids.length === 0) return;
       setApplied(next);
       setApproved(new Set());
-      void names;
+      // One history entry for the whole batch, carrying every product id —
+      // so "Undo last action" reverts exactly this batch.
+      pushHistory(
+        `Applied ${ids.length} action${ids.length === 1 ? "" : "s"}`,
+        names.length === 1 ? names[0] : `${names[0]} + ${names.length - 1} more`,
+        `Approved actions applied: ${names.join(", ")}.`,
+        ids,
+      );
     },
     applyOne: (id, action) => {
       const p = products.find((x) => x.id === id);
       setApplied((a) => ({ ...a, [id]: action }));
-      pushHistory(`Applied: ${action}`, p?.name ?? id, `Single action applied.`);
+      pushHistory(`Applied: ${action}`, p?.name ?? id, `Single action applied.`, [id]);
       setApproved((s) => { const n = new Set(s); n.delete(id); return n; });
     },
     undoLast: () => {
       const last = history.find((h) => h.undoable);
       if (!last) return;
-      // Undo = revert every applied item named in that history entry is not tracked per-entry;
-      // simplest honest undo: revert the most recently applied product(s) from that entry time.
+      // Revert exactly the products this entry applied — never a guess at
+      // "the most recent" applied item. (Entries saved before this fix have
+      // no productIds, so there is nothing exact to revert for them.)
+      const ids = (last.productIds ?? []).length > 0 ? last.productIds! : [];
       setApplied((a) => {
-        const entries = Object.entries(a);
-        if (entries.length === 0) return a;
         const next = { ...a };
-        delete next[entries[entries.length - 1][0]];
+        ids.forEach((id) => { delete next[id]; });
         return next;
       });
-      setHistory((h) => [{ id: `undo-${Date.now()}`, time: new Date().toLocaleString(), action: "Undo", productName: last.productName, detail: `Undid “${last.action}”.`, undoable: false }, ...h]);
+      setHistory((h) => [
+        { id: `undo-${Date.now()}`, time: new Date().toLocaleString(), action: "Undo", productName: last.productName, detail: `Undid “${last.action}” (${ids.length} product${ids.length === 1 ? "" : "s"}).`, undoable: false, productIds: [] },
+        ...h.map((e) => (e.id === last.id ? { ...e, undoable: false } : e)),
+      ]);
     },
     undoOne: (id) => {
       const p = products.find((x) => x.id === id);
       setApplied((a) => { const n = { ...a }; delete n[id]; return n; });
-      pushHistory("Undo", p?.name ?? id, "Action undone — product is back to its suggested state.");
+      pushHistory("Undo", p?.name ?? id, "Action undone — product is back to its suggested state.", [id], false);
     },
     history,
     lastScanAt,
     scanProgress,
     runScan: () => {
+      scanTimers.current.forEach((t) => clearTimeout(t));
+      scanTimers.current = [];
       setScanProgress(0);
       const steps = [15, 38, 57, 79, 94, 100];
-      steps.forEach((v, i) => setTimeout(() => {
-        setScanProgress(v);
-        if (v === 100) {
-          setTimeout(() => { setScanProgress(null); setLastScanAt(new Date().toLocaleString()); }, 400);
-        }
-      }, 350 * (i + 1)));
+      steps.forEach((v, i) => {
+        scanTimers.current.push(setTimeout(() => {
+          setScanProgress(v);
+          if (v === 100) {
+            scanTimers.current.push(setTimeout(() => { setScanProgress(null); setLastScanAt(new Date().toLocaleString()); }, 400));
+          }
+        }, 350 * (i + 1)));
+      });
     },
     connections,
     saveConnection: (c) => setConnections((cs) => [...cs.filter((x) => x.type !== c.type), c]),

@@ -40,7 +40,7 @@ export default function TrackerPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-3xl font-black">Tracker — before / after</h1>
-          <p className="mt-1 max-w-2xl text-violet-300">Weeks 1–4 are the baseline, before the clean-up. Weeks 5–8 show what happens after you apply actions. The numbers move when you apply or undo items in the queue.</p>
+          <p className="mt-1 max-w-2xl text-moss">Weeks 1–4 are the baseline, before the clean-up. Weeks 5–8 show what happens after you apply actions. The numbers move when you apply or undo items in the queue.</p>
         </div>
         <DemoBadge />
       </div>
@@ -54,39 +54,39 @@ export default function TrackerPage() {
         ].map((s) => (
           <div key={s.l} className="glass rounded-3xl p-5">
             <p className="text-2xl font-black">{s.v}</p>
-            <p className="mt-1 text-sm text-violet-300">{s.l}</p>
-            {s.sub && <p className="text-xs text-violet-400">{s.sub}</p>}
+            <p className="mt-1 text-sm text-moss">{s.l}</p>
+            {s.sub && <p className="text-xs text-moss">{s.sub}</p>}
           </div>
         ))}
       </div>
 
       <div className="glass mt-6 rounded-3xl p-6">
         <h2 className="text-lg font-bold">Indexed pages, week by week</h2>
-        <p className="text-sm text-violet-300">Fewer indexed pages is good here — it means the dead pages are gone and Google can focus on the good ones.</p>
+        <p className="text-sm text-moss">Fewer indexed pages is good here — it means the dead pages are gone and Google can focus on the good ones.</p>
         <div className="mt-4 h-72"><TrackerChartsInner data={data} kind="indexed" /></div>
       </div>
       <div className="glass mt-4 rounded-3xl p-6">
         <h2 className="text-lg font-bold">Weekly Google clicks, week by week</h2>
-        <p className="text-sm text-violet-300">Clicks on the kept products should rise as Google spends less time on dead pages and redirects send old traffic to live products.</p>
+        <p className="text-sm text-moss">Clicks on the kept products should rise as Google spends less time on dead pages and redirects send old traffic to live products.</p>
         <div className="mt-4 h-72"><TrackerChartsInner data={data} kind="clicks" /></div>
       </div>
       <div className="glass mt-4 rounded-3xl p-6">
         <h2 className="text-lg font-bold">Products pruned vs kept</h2>
-        <p className="text-sm text-violet-300">Pruned = Redirect, Noindex/Draft, or Delete applied. Kept = Keep, Enrich, or Merge applied.</p>
+        <p className="text-sm text-moss">Pruned = Redirect, Noindex/Draft, or Delete applied. Kept = Keep, Enrich, or Merge applied.</p>
         <div className="mt-4 h-72"><TrackerChartsInner data={data} kind="pruned" /></div>
       </div>
 
       <div className="mt-6 overflow-x-auto rounded-3xl">
         <table className="w-full min-w-[560px] text-left text-sm">
-          <thead><tr className="bg-white/10"><th className="p-3">Week</th><th className="p-3">Indexed pages</th><th className="p-3">Weekly clicks</th><th className="p-3">Pages pruned so far</th></tr></thead>
-          <tbody className="divide-y divide-white/10">
+          <thead><tr className="bg-pine/10"><th className="p-3">Week</th><th className="p-3">Indexed pages</th><th className="p-3">Weekly clicks</th><th className="p-3">Pages pruned so far</th></tr></thead>
+          <tbody className="divide-y divide-sand">
             {data.map((d) => (
-              <tr key={d.week} className="bg-white/[.03]"><td className="p-3 font-bold">{d.week}{d.week === "Week 4" ? " (baseline)" : ""}{d.week === "Week 8" ? " (now)" : ""}</td><td className="p-3">{d.indexed.toLocaleString()}</td><td className="p-3">{d.clicks.toLocaleString()}</td><td className="p-3">{d.pruned.toLocaleString()}</td></tr>
+              <tr key={d.week} className="bg-pine/[0.03]"><td className="p-3 font-bold">{d.week}{d.week === "Week 4" ? " (baseline)" : ""}{d.week === "Week 8" ? " (now)" : ""}</td><td className="p-3">{d.indexed.toLocaleString()}</td><td className="p-3">{d.clicks.toLocaleString()}</td><td className="p-3">{d.pruned.toLocaleString()}</td></tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-4 text-sm text-violet-300">These are demo numbers, scaled from the 24-product sample for {store.name}. A real store shows real Search Console numbers here after you connect Google.</p>
+      <p className="mt-4 text-sm text-moss">These are demo numbers, scaled from the 24-product sample for {store.name}. A real store shows real Search Console numbers here after you connect Google.</p>
     </div>
   );
 }

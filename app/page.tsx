@@ -41,29 +41,34 @@ export default function Landing() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-ink via-[#221040] to-ink">
+    <div className="min-h-screen bg-paper">
       <SiteNav />
       <CheckoutModal />
 
       {/* HERO */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-fuchsia-600/25 blur-3xl" />
-        <div className="pointer-events-none absolute top-40 -left-20 h-72 w-72 rounded-full bg-violet-600/25 blur-3xl" />
+        <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-pine/10 blur-3xl" />
+        {/* Sunny blob + dots, Maya style */}
+        <div className="pointer-events-none absolute right-[4%] top-28 hidden h-64 w-64 rounded-[46%_54%_55%_45%/48%_44%_56%_52%] bg-clay/80 md:block" />
+        <div className="pointer-events-none absolute left-[6%] top-64 hidden gap-2 md:flex">
+          <span className="h-2 w-2 rounded-full bg-pine" /><span className="h-2 w-2 rounded-full bg-clay" /><span className="h-2 w-2 rounded-full bg-pine" />
+        </div>
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-16 text-center sm:px-6 sm:pt-24">
           <DemoBadge />
           <h1 className="mx-auto mt-6 max-w-4xl animate-fade-up text-4xl font-black leading-tight sm:text-6xl">
-            Your store has dead products. <span className="grad-text">Find them. Fix them. Grow again.</span>
+            Your store has dead products.{" "}
+            <span className="script script-sun block text-5xl sm:text-7xl">Find them. Fix them. Grow again.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-3xl animate-fade-up text-lg leading-relaxed text-violet-200 sm:text-xl">
+          <p className="mx-auto mt-5 max-w-3xl animate-fade-up text-lg leading-relaxed text-moss sm:text-xl">
             PruneSEO looks at your whole catalog and finds the products nobody buys and nobody finds on Google.
             Then it tells you, in plain words, what to do with each one. You approve. We apply it. You can undo it.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/audit" className="grad-btn rounded-full px-8 py-3.5 text-base font-bold shadow-xl shadow-fuchsia-900/50">🔍 Free website audit — any site</Link>
-            <Link href="/demo" className="rounded-full border border-white/25 bg-white/5 px-8 py-3.5 text-base font-bold hover:bg-white/10">▶ Try the live demo — free</Link>
-            <Link href="/pricing" className="rounded-full border border-white/25 bg-white/5 px-8 py-3.5 text-base font-bold hover:bg-white/10">See pricing — from $49/mo</Link>
+            <Link href="/audit" className="grad-btn rounded-full px-8 py-3.5 text-base font-bold shadow-xl shadow-pine/25">🔍 Free website audit — any site</Link>
+            <Link href="/demo" className="rounded-full border border-sand bg-white px-8 py-3.5 text-base font-bold hover:bg-pine/5">▶ Try the live demo — free</Link>
+            <Link href="/pricing" className="rounded-full border border-sand bg-white px-8 py-3.5 text-base font-bold hover:bg-pine/5">See pricing — from $49/mo</Link>
           </div>
-          <p className="mt-4 text-sm text-violet-300">14-day free trial · No card needed · Works with Shopify + WooCommerce · The free audit is real — paste any link and it checks that live page.</p>
+          <p className="mt-4 text-sm text-moss">14-day free trial · No card needed · Works with Shopify + WooCommerce · The free audit is real — paste any link and it checks that live page.</p>
 
           {/* Live demo preview */}
           <div className="glass mx-auto mt-12 max-w-5xl rounded-3xl p-4 text-left shadow-2xl sm:p-6">
@@ -78,30 +83,30 @@ export default function Landing() {
                 { l: "Dead products", v: `${dead} of ${products.length}` },
                 { l: "Actions to approve", v: String(products.length - counts.Keep) },
               ].map((s) => (
-                <div key={s.l} className="rounded-2xl bg-white/5 p-4">
+                <div key={s.l} className="rounded-2xl bg-white p-4">
                   <p className="text-2xl font-black">{s.v}</p>
-                  <p className="mt-1 text-xs text-violet-300">{s.l}</p>
+                  <p className="mt-1 text-xs text-moss">{s.l}</p>
                 </div>
               ))}
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {ORDER.map((d) => (
-                <span key={d} className="flex items-center gap-2 rounded-full bg-white/5 px-3 py-1.5 text-sm">
-                  <DispositionBadge d={d} /><span className="font-bold">{counts[d]}</span><span className="text-violet-300">products</span>
+                <span key={d} className="flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-sm">
+                  <DispositionBadge d={d} /><span className="font-bold">{counts[d]}</span><span className="text-moss">products</span>
                 </span>
               ))}
             </div>
-            <p className="mt-4 text-sm text-violet-300">This is a small sample. A real store has 500 to 10,000 products — the same scan runs on all of them.</p>
-            <Link href="/demo" className="mt-4 inline-block font-bold text-fuchsia-300 hover:text-fuchsia-200">Open the full interactive demo →</Link>
+            <p className="mt-4 text-sm text-moss">This is a small sample. A real store has 500 to 10,000 products — the same scan runs on all of them.</p>
+            <Link href="/demo" className="mt-4 inline-block font-bold text-clay-deep hover:text-clay-deep">Open the full interactive demo →</Link>
           </div>
         </div>
       </section>
 
       {/* WHAT IT DOES */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <p className="text-center text-sm font-bold uppercase tracking-widest text-fuchsia-300">What it does</p>
+        <p className="text-center text-sm font-bold uppercase tracking-widest text-clay-deep">What it does</p>
         <h2 className="mx-auto mt-2 max-w-3xl text-center text-3xl font-black sm:text-4xl">Three kinds of data. One clear answer per product.</h2>
-        <p className="mx-auto mt-4 max-w-3xl text-center text-violet-200">Most tools look at only one thing. PruneSEO joins three things together. That is why its answer is right.</p>
+        <p className="mx-auto mt-4 max-w-3xl text-center text-moss">Most tools look at only one thing. PruneSEO joins three things together. That is why its answer is right.</p>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {[
             { t: "🔍 Google Search Console", d: "Clicks, impressions, and index status. Does Google show this page? Do people click it? Or is it invisible?" },
@@ -110,46 +115,46 @@ export default function Landing() {
           ].map((c) => (
             <div key={c.t} className="glass rounded-3xl p-6">
               <h3 className="text-lg font-bold">{c.t}</h3>
-              <p className="mt-2 leading-relaxed text-violet-200">{c.d}</p>
+              <p className="mt-2 leading-relaxed text-moss">{c.d}</p>
             </div>
           ))}
         </div>
-        <p className="mx-auto mt-6 max-w-3xl text-center font-semibold text-emerald-300">Then, for every product, you get one of six clear actions — with a short reason you can read in seconds.</p>
+        <p className="mx-auto mt-6 max-w-3xl text-center font-semibold text-emerald-700">Then, for every product, you get one of six clear actions — with a short reason you can read in seconds.</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ORDER.map((d) => (
             <div key={d} className="glass rounded-3xl p-5">
               <DispositionBadge d={d} />
-              <p className="mt-3 leading-relaxed text-violet-100">{DISPOSITION_META[d].plain}</p>
+              <p className="mt-3 leading-relaxed text-ink">{DISPOSITION_META[d].plain}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* WHO IT IS FOR */}
-      <section className="border-y border-white/10 bg-black/20">
+      <section className="border-y border-sand bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <p className="text-center text-sm font-bold uppercase tracking-widest text-fuchsia-300">Who it is for</p>
+          <p className="text-center text-sm font-bold uppercase tracking-widest text-clay-deep">Who it is for</p>
           <h2 className="mx-auto mt-2 max-w-3xl text-center text-3xl font-black sm:text-4xl">Built for agencies and big catalogs. Not for tiny shops.</h2>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-violet-200">Be honest with yourself: if you have 50 products, you can check them by hand. PruneSEO is for people who cannot.</p>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-moss">Be honest with yourself: if you have 50 products, you can check them by hand. PruneSEO is for people who cannot.</p>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             <div className="glass rounded-3xl p-6">
               <h3 className="text-xl font-bold">🏢 Ecommerce SEO agencies</h3>
-              <p className="mt-2 leading-relaxed text-violet-200">You manage 5, 10, or 20 client stores. Every client has the same problem: hundreds of dead pages. PruneSEO scans all your stores from one screen, and makes a clean, white-label report for each client — with your name on it, not ours.</p>
-              <p className="mt-3 font-semibold text-emerald-300">You benefit most if: you do catalog clean-up for clients every quarter and you want to prove the result with before/after numbers.</p>
+              <p className="mt-2 leading-relaxed text-moss">You manage 5, 10, or 20 client stores. Every client has the same problem: hundreds of dead pages. PruneSEO scans all your stores from one screen, and makes a clean, white-label report for each client — with your name on it, not ours.</p>
+              <p className="mt-3 font-semibold text-emerald-700">You benefit most if: you do catalog clean-up for clients every quarter and you want to prove the result with before/after numbers.</p>
             </div>
             <div className="glass rounded-3xl p-6">
               <h3 className="text-xl font-bold">🛍️ USA &amp; UK stores with 500–10,000 products</h3>
-              <p className="mt-2 leading-relaxed text-violet-200">Big stores grow dead pages fast: old sizes, old colors, old seasons, products you stopped selling. Google keeps crawling them. Your good products get less of Google's time. PruneSEO finds the dead ones and tells you what to do — without touching the products that rank and sell.</p>
-              <p className="mt-3 font-semibold text-emerald-300">You benefit most if: your store has 500+ products and your Google clicks have stopped growing, even though you add new products.</p>
+              <p className="mt-2 leading-relaxed text-moss">Big stores grow dead pages fast: old sizes, old colors, old seasons, products you stopped selling. Google keeps crawling them. Your good products get less of Google's time. PruneSEO finds the dead ones and tells you what to do — without touching the products that rank and sell.</p>
+              <p className="mt-3 font-semibold text-emerald-700">You benefit most if: your store has 500+ products and your Google clicks have stopped growing, even though you add new products.</p>
             </div>
           </div>
-          <p className="mt-6 text-center text-sm text-violet-300">Not a good fit? A store with under 100 products, or a store that only sells on Instagram. You can still try the free demo — it costs nothing.</p>
+          <p className="mt-6 text-center text-sm text-moss">Not a good fit? A store with under 100 products, or a store that only sells on Instagram. You can still try the free demo — it costs nothing.</p>
         </div>
       </section>
 
       {/* BENEFITS */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <p className="text-center text-sm font-bold uppercase tracking-widest text-fuchsia-300">Benefits</p>
+        <p className="text-center text-sm font-bold uppercase tracking-widest text-clay-deep">Benefits</p>
         <h2 className="mx-auto mt-2 max-w-3xl text-center text-3xl font-black sm:text-4xl">What you get when the dead weight is gone</h2>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
@@ -163,16 +168,16 @@ export default function Landing() {
           ].map((c) => (
             <div key={c.t} className="glass rounded-3xl p-6">
               <h3 className="text-lg font-bold">{c.t}</h3>
-              <p className="mt-2 leading-relaxed text-violet-200">{c.d}</p>
+              <p className="mt-2 leading-relaxed text-moss">{c.d}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section id="how" className="border-y border-white/10 bg-black/20">
+      <section id="how" className="border-y border-sand bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <p className="text-center text-sm font-bold uppercase tracking-widest text-fuchsia-300">How it works</p>
+          <p className="text-center text-sm font-bold uppercase tracking-widest text-clay-deep">How it works</p>
           <h2 className="mx-auto mt-2 max-w-3xl text-center text-3xl font-black sm:text-4xl">Four simple steps. No SEO degree needed.</h2>
           <div className="mt-10 grid gap-4 md:grid-cols-4">
             {[
@@ -182,31 +187,31 @@ export default function Landing() {
               { n: "4", t: "Apply, track, undo", d: "Click Apply. PruneSEO does the work through the store's own system. Watch clicks and indexed pages improve — and undo any action if you change your mind." },
             ].map((s) => (
               <div key={s.n} className="glass relative rounded-3xl p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-lg font-black">{s.n}</span>
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-pine text-lg font-black text-white text-white">{s.n}</span>
                 <h3 className="mt-4 text-lg font-bold">{s.t}</h3>
-                <p className="mt-2 leading-relaxed text-violet-200">{s.d}</p>
+                <p className="mt-2 leading-relaxed text-moss">{s.d}</p>
               </div>
             ))}
           </div>
-          <p className="mt-8 text-center text-violet-200">That is the whole job. Scan → approve → apply → track. Repeat every quarter.</p>
+          <p className="mt-8 text-center text-moss">That is the whole job. Scan → approve → apply → track. Repeat every quarter.</p>
         </div>
       </section>
 
       {/* COMPARISON */}
       <section id="compare" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <p className="text-center text-sm font-bold uppercase tracking-widest text-fuchsia-300">Why PruneSEO is different</p>
+        <p className="text-center text-sm font-bold uppercase tracking-widest text-clay-deep">Why PruneSEO is different</p>
         <h2 className="mx-auto mt-2 max-w-3xl text-center text-3xl font-black sm:text-4xl">Dead-stock tools only look at sales. That is not enough.</h2>
-        <p className="mx-auto mt-4 max-w-3xl text-center text-violet-200">Tools like Dead Stock Radar, PruneKit, Driftclear, and GhostStock help you clear old stock. They look at sales and stock, and they suggest a discount. That is fine for stock. It is not SEO.</p>
+        <p className="mx-auto mt-4 max-w-3xl text-center text-moss">Tools like Dead Stock Radar, PruneKit, Driftclear, and GhostStock help you clear old stock. They look at sales and stock, and they suggest a discount. That is fine for stock. It is not SEO.</p>
         <div className="mx-auto mt-10 max-w-4xl overflow-x-auto rounded-3xl">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead>
-              <tr className="bg-white/10">
+              <tr className="bg-pine/10">
                 <th className="p-4 font-bold">What it checks</th>
                 <th className="p-4 font-bold">Dead-stock / discount tools</th>
-                <th className="p-4 font-bold text-fuchsia-300">PruneSEO ✓</th>
+                <th className="p-4 font-bold text-clay-deep">PruneSEO ✓</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-sand">
               {[
                 ["Sales and orders", "Yes", "Yes"],
                 ["Google clicks and impressions", "No", "Yes"],
@@ -218,44 +223,44 @@ export default function Landing() {
                 ["Before / after tracking", "No", "Yes"],
                 ["White-label agency reports", "No", "Yes (Agency plan)"],
               ].map((r) => (
-                <tr key={r[0]} className="bg-white/[.03]">
+                <tr key={r[0]} className="bg-pine/[0.03]">
                   <td className="p-4 font-semibold">{r[0]}</td>
-                  <td className="p-4 text-violet-300">{r[1]}</td>
-                  <td className="p-4 font-semibold text-emerald-300">{r[2]}</td>
+                  <td className="p-4 text-moss">{r[1]}</td>
+                  <td className="p-4 font-semibold text-emerald-700">{r[2]}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mx-auto mt-6 max-w-3xl text-center text-violet-200">Short version: they help you sell old stock. PruneSEO helps Google find — and trust — your good products again.</p>
+        <p className="mx-auto mt-6 max-w-3xl text-center text-moss">Short version: they help you sell old stock. PruneSEO helps Google find — and trust — your good products again.</p>
       </section>
 
       {/* PRICING PREVIEW */}
-      <section className="border-y border-white/10 bg-black/20">
+      <section className="border-y border-sand bg-cream">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-          <p className="text-center text-sm font-bold uppercase tracking-widest text-fuchsia-300">Pricing</p>
-          <h2 className="mx-auto mt-2 max-w-3xl text-center text-3xl font-black sm:text-4xl">Simple prices. No hidden fees. Cancel any time.</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-violet-200">Every plan starts with a 14-day free trial. No card needed. Pay yearly and save 20% — that means about 2.5 months free.</p>
+          <p className="text-center text-sm font-bold uppercase tracking-widest text-clay-deep">Pricing</p>
+          <h2 className="mx-auto mt-2 max-w-3xl text-center text-3xl font-black sm:text-4xl">Simple prices. <span className="script script-blue text-4xl sm:text-5xl">No hidden fees.</span> Cancel any time.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-moss">Every plan starts with a 14-day free trial. No card needed. Pay yearly and save 20% — that means about 2.5 months free.</p>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {PLANS.map((p) => (
-              <div key={p.id} className={`rounded-3xl p-6 ${p.popular ? "border-2 border-fuchsia-400 bg-fuchsia-500/10" : "glass"}`}>
-                {p.popular && <span className="rounded-full bg-fuchsia-500 px-3 py-1 text-xs font-bold">MOST POPULAR</span>}
+              <div key={p.id} className={`rounded-3xl p-6 ${p.popular ? "border-2 border-pine bg-white shadow-xl" : "glass"}`}>
+                {p.popular && <span className="rounded-full bg-clay px-3 py-1 text-xs font-bold text-ink">MOST POPULAR</span>}
                 <h3 className="mt-3 text-xl font-bold">{p.name}</h3>
-                <p className="mt-1 text-3xl font-black">${p.monthly}<span className="text-base font-normal text-violet-300"> / month</span></p>
-                <p className="text-sm text-violet-300">or ${p.annualMonthly}/mo if you pay yearly (20% off) · {p.stores}</p>
-                <p className="mt-2 text-sm text-violet-200">{p.blurb}</p>
-                <ul className="mt-4 space-y-1.5 text-sm text-violet-100">{p.features.map((f) => <li key={f}>✓ {f}</li>)}</ul>
-                <button onClick={() => setCheckoutPlan(p.id)} className="grad-btn mt-6 w-full rounded-full py-2.5 font-bold">{p.cta}</button>
+                <p className="mt-1 text-3xl font-black">${p.monthly}<span className="text-base font-normal text-moss"> / month</span></p>
+                <p className="text-sm text-moss">or ${p.annualMonthly}/mo if you pay yearly (20% off) · {p.stores}</p>
+                <p className="mt-2 text-sm text-moss">{p.blurb}</p>
+                <ul className="mt-4 space-y-1.5 text-sm text-ink">{p.features.map((f) => <li key={f}>✓ {f}</li>)}</ul>
+                <button onClick={() => setCheckoutPlan(p.id)} className={`${p.popular ? "btn-sun" : "grad-btn"} mt-6 w-full rounded-full py-2.5 font-bold`}>{p.cta}</button>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center"><Link href="/pricing" className="font-bold text-fuchsia-300 hover:text-fuchsia-200">See the full plan comparison →</Link></p>
+          <p className="mt-6 text-center"><Link href="/pricing" className="font-bold text-clay-deep hover:text-clay-deep">See the full plan comparison →</Link></p>
         </div>
       </section>
 
       {/* FAQ */}
       <section id="faq" className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-        <p className="text-center text-sm font-bold uppercase tracking-widest text-fuchsia-300">FAQ — Questions, answered simply</p>
+        <p className="text-center text-sm font-bold uppercase tracking-widest text-clay-deep">FAQ — Questions, answered simply</p>
         <h2 className="mt-2 text-center text-3xl font-black sm:text-4xl">Common questions</h2>
         <div className="mt-8 space-y-3">
           {faqs.map((f, i) => (
@@ -263,7 +268,7 @@ export default function Landing() {
               <button onClick={() => setFaqOpen(faqOpen === i ? null : i)} className="flex w-full items-center justify-between gap-4 p-5 text-left font-bold">
                 {f.q}<span>{faqOpen === i ? "−" : "+"}</span>
               </button>
-              {faqOpen === i && <p className="px-5 pb-5 leading-relaxed text-violet-200">{f.a}</p>}
+              {faqOpen === i && <p className="px-5 pb-5 leading-relaxed text-moss">{f.a}</p>}
             </div>
           ))}
         </div>
@@ -271,15 +276,15 @@ export default function Landing() {
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="rounded-3xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 p-8 text-center shadow-2xl sm:p-12">
-          <h2 className="text-3xl font-black sm:text-4xl">Find your dead products today.</h2>
-          <p className="mx-auto mt-3 max-w-2xl text-lg text-fuchsia-100">Try the demo now — no sign-up, no card. Or start your 14-day free trial and scan your real store.</p>
+        <div className="rounded-3xl bg-pine p-8 text-center shadow-2xl sm:p-12">
+          <h2 className="text-3xl font-black text-white sm:text-4xl">Find your <span className="script script-sun text-4xl sm:text-5xl">dead products</span> today.</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-lg text-white/85">Try the demo now — no sign-up, no card. Or start your 14-day free trial and scan your real store.</p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/demo" className="rounded-full bg-white px-8 py-3.5 font-bold text-violet-900 shadow-lg">Try the live demo</Link>
-            <Link href="/signup" className="rounded-full border-2 border-white px-8 py-3.5 font-bold text-white">Start free trial</Link>
+            <Link href="/demo" className="rounded-full bg-white px-8 py-3.5 font-bold text-pine-deep shadow-lg">Try the live demo</Link>
+            <Link href="/signup" className="btn-sun rounded-full px-8 py-3.5 font-bold shadow-lg">Start free trial</Link>
           </div>
-          <div className="mx-auto mt-8 max-w-md"><WaitlistForm source="landing-cta" /></div>
-          <p className="mt-3 text-sm text-fuchsia-100">Join the waitlist for launch news. We email rarely, and never share your email.</p>
+          <div className="mx-auto mt-8 max-w-md"><WaitlistForm source="landing-cta" dark /></div>
+          <p className="mt-3 text-sm text-white/85">Join the waitlist for launch news. We email rarely, and never share your email.</p>
         </div>
       </section>
       <SiteFooter />

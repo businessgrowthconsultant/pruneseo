@@ -10,12 +10,12 @@ export interface DispositionResult {
 }
 
 export const DISPOSITION_META: Record<Disposition, { label: string; color: string; badge: string; plain: string }> = {
-  Keep: { label: "Keep", color: "emerald", badge: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40", plain: "Keep it. This product works — it sells, or Google sends it clicks." },
-  Enrich: { label: "Enrich", color: "amber", badge: "bg-amber-500/15 text-amber-300 border-amber-500/40", plain: "Make it better. It gets traffic or sales, but the page is thin. Add words, photos, and links." },
-  Merge: { label: "Merge", color: "violet", badge: "bg-violet-500/15 text-violet-300 border-violet-500/40", plain: "Join it into a stronger twin product. Two near-same pages split the traffic." },
-  Redirect: { label: "Redirect", color: "sky", badge: "bg-sky-500/15 text-sky-300 border-sky-500/40", plain: "Send its visitors to a live product. It is dead, but Google still lists it, so do not just delete it." },
-  "Noindex-Draft": { label: "Noindex / Draft", color: "slate", badge: "bg-slate-500/15 text-slate-300 border-slate-500/40", plain: "Hide it from Google and move it to draft. Nobody finds it, nobody buys it, nothing links to it." },
-  Delete: { label: "Delete", color: "rose", badge: "bg-rose-500/15 text-rose-300 border-rose-500/40", plain: "Delete it for good. Only you can choose this, one product at a time, after you confirm." },
+  Keep: { label: "Keep", color: "emerald", badge: "border-emerald-700/30 bg-emerald-100 text-emerald-800", plain: "Keep it. This product works — it sells, or Google sends it clicks." },
+  Enrich: { label: "Enrich", color: "amber", badge: "border-amber-600/40 bg-amber-100 text-amber-800", plain: "Make it better. It gets traffic or sales, but the page is thin. Add words, photos, and links." },
+  Merge: { label: "Merge", color: "teal", badge: "border-teal-700/30 bg-teal-100 text-teal-800", plain: "Join it into a stronger twin product. Two near-same pages split the traffic." },
+  Redirect: { label: "Redirect", color: "sky", badge: "border-sky-700/30 bg-sky-100 text-sky-800", plain: "Send its visitors to a live product. It is dead, but Google still lists it, so do not just delete it." },
+  "Noindex-Draft": { label: "Noindex / Draft", color: "stone", badge: "border-stone-400 bg-stone-200 text-stone-700", plain: "Hide it from Google and move it to draft. Nobody finds it, nobody buys it, nothing links to it." },
+  Delete: { label: "Delete", color: "rose", badge: "border-rose-700/30 bg-rose-100 text-rose-800", plain: "Delete it for good. Only you can choose this, one product at a time, after you confirm." },
 };
 
 function tokens(s: string): Set<string> {
