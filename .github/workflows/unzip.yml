@@ -1,0 +1,36 @@
+name: Extract PruneSEO source
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip pruneseo.zip
+        run: |
+          unzip -o pruneseo.zip
+          ls -la
+          if [ ! -f package.json ]; then
+            PKGDIR=$(find . -maxdepth 3 -name package.json -not -path './node_modules/*' | head -n 1 | xargs dirname)
+            if [ -n "$PKGDIR" ] && [ "$PKGDIR" != "." ]; then
+              echo "Moving source from $PKGDIR to repo root"
+              shopt -s dotglob
+              mv "$PKGDIR"/* .
+              rm -rf "$PKGDIR"
+            fi
+          fi
+          ls -la
+          test -f package.json && echo "package.json found"
+      - name: Commit extracted source
+        run: |
+          git config user.name "businessgrowthconsultant"
+          git config user.email "businessgrowthconsultant24@gmail.com"
+          rm -f pruneseo.zip
+          git add -A
+          git status --short
+          git commit -m "Extract PruneSEO source from pruneseo.zip" || echo "Nothing to commit"
+          git push
