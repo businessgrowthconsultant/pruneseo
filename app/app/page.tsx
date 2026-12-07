@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DemoBadge, DispositionBadge } from "../../components/ui";
 import { usePrune, money } from "../../lib/store";
 import { countByDisposition, DISPOSITION_META, type Disposition } from "../../lib/disposition";
+import { fetchAuditHistory, getCurrentUser, isSupabaseConfigured, type SavedAudit } from "../../lib/supabase";
 
 const DonutChart = dynamic(() => import("../../components/Charts").then((m) => m.DonutChart), { ssr: false });
 const MiniBarChart = dynamic(() => import("../../components/Charts").then((m) => m.MiniBarChart), { ssr: false });
@@ -24,6 +25,25 @@ export default function Dashboard() {
   const donut = ORDER.filter((d) => counts[d] > 0).map((d) => ({ name: DISPOSITION_META[d].label, value: counts[d], fill: COLORS[d] }));
   const bar = ORDER.map((d) => ({ name: DISPOSITION_META[d].label, count: counts[d], fill: COLORS[d] }));
   const recent = history.slice(0, 6);
+
+  // Real audit history for the signed-in user — never demo data.
+  const [auditUser, setAuditUser] = useState<string | null>(null);
+  const [auditUserChecked, setAuditUserChecked] = useState(false);
+  const [audits, setAudits] = useState<SavedAudit[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const user = await getCurrentUser().catch(() => null);
+      if (cancelled) return;
+      setAuditUser(user?.email ?? null);
+      setAuditUserChecked(true);
+      if (user) {
+        const rows = await fetchAuditHistory(user.id).catch(() => []);
+        if (!cancelled) setAudits(rows);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   return (
     <div>
@@ -64,6 +84,41 @@ export default function Dashboard() {
         ].map((s) => (
           <div key={s.l} className="glass rounded-3xl p-5"><p className="text-2xl font-black sm:text-3xl">{s.v}</p><p className="mt-1 text-sm text-violet-300">{s.l}</p></div>
         ))}
+      </div>
+
+      {/* My website audits — real history for the signed-in user only. */}
+      <div className="glass mt-6 rounded-3xl p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-lg font-bold">My website audits</h2>
+          <Link href="/audit" className="grad-btn rounded-full px-4 py-2 text-sm font-bold">🔍 Run a new audit</Link>
+        </div>
+        {!isSupabaseConfigured ? (
+          <p className="mt-3 text-sm text-amber-200">Login is not connected yet — Supabase is not set up on this site, so no audit history is saved. Audits still work on the <Link href="/audit" className="font-bold text-fuchsia-300">free audit page</Link>, but they are not stored.</p>
+        ) : !auditUserChecked ? (
+          <p className="mt-3 text-sm text-violet-300">Checking your account…</p>
+        ) : !auditUser ? (
+          <p className="mt-3 text-sm text-violet-200">You are not signed in. <Link href="/login" className="font-bold text-fuchsia-300">Log in</Link> to save your audits and see them here. Audits you run without logging in are not stored.</p>
+        ) : audits.length === 0 ? (
+          <p className="mt-3 text-sm text-violet-200">Signed in as <b>{auditUser}</b>. You have no saved audits yet — run one from the <Link href="/audit" className="font-bold text-fuchsia-300">free audit page</Link> and it will appear here.</p>
+        ) : (
+          <div>
+            <p className="mt-2 text-sm text-violet-300">Signed in as <b>{auditUser}</b> · {audits.length} saved audit{audits.length === 1 ? "" : "s"} (newest first)</p>
+            <ul className="mt-3 space-y-2">
+              {audits.slice(0, 10).map((a) => (
+                <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/5 p-3">
+                  <div className="min-w-0">
+                    <p className="break-all font-bold">{a.url}</p>
+                    <p className="text-xs text-violet-300">{new Date(a.audited_at).toLocaleString()}{a.title ? ` · ${a.title.slice(0, 60)}` : ""}</p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full bg-white/10 px-3 py-1 text-sm font-black">{a.score}/100 · {a.grade}</span>
+                    <Link href={`/audit?url=${encodeURIComponent(a.url)}`} className="rounded-full border border-white/20 px-3 py-1 text-sm font-bold">Audit again</Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-2">

@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { DemoBadge, CheckoutModal } from "../../components/ui";
 import { usePrune } from "../../lib/store";
 import { DEMO_STORES } from "../../lib/demo-data";
-import { isSupabaseConfigured } from "../../lib/supabase";
+import { getCurrentUser, isSupabaseConfigured, signOutUser } from "../../lib/supabase";
 
 const NAV = [
   { href: "/app", label: "📊 Dashboard" },
+  { href: "/audit", label: "🌐 Website audit" },
   { href: "/app/scan", label: "🔍 Scan" },
   { href: "/app/queue", label: "✅ Approve queue" },
   { href: "/app/tracker", label: "📈 Tracker" },
@@ -19,8 +20,18 @@ const NAV = [
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { store, setStore, demoSession, setDemoSession, setCheckoutPlan } = usePrune();
+  const router = useRouter();
+  const { store, setStore, setCheckoutPlan } = usePrune();
   const [open, setOpen] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  useEffect(() => {
+    getCurrentUser().then((u) => setUserEmail(u?.email ?? null)).catch(() => setUserEmail(null));
+  }, []);
+  const logOut = async () => {
+    await signOutUser();
+    setUserEmail(null);
+    router.push("/login");
+  };
   return (
     <div className="min-h-screen bg-gradient-to-b from-ink via-[#221040] to-ink">
       <CheckoutModal />
@@ -40,8 +51,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               {DEMO_STORES.map((s) => <option key={s.id} value={s.id} className="bg-ink">{s.name} — {s.platform}</option>)}
             </select>
             <button onClick={() => setCheckoutPlan("growth")} className="grad-btn hidden rounded-full px-4 py-2 text-sm font-bold sm:block">Upgrade</button>
-            {demoSession ? (
-              <button onClick={() => setDemoSession(false)} className="rounded-full border border-white/20 px-3 py-2 text-sm font-semibold">Log out (demo)</button>
+            {userEmail ? (
+              <span className="flex items-center gap-2">
+                <span className="hidden max-w-40 truncate rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3 py-2 text-xs font-bold text-emerald-300 sm:inline-block" title={userEmail}>{userEmail}</span>
+                <button onClick={() => void logOut()} className="rounded-full border border-white/20 px-3 py-2 text-sm font-semibold">Log out</button>
+              </span>
             ) : (
               <Link href="/login" className="rounded-full border border-white/20 px-3 py-2 text-sm font-semibold">Log in</Link>
             )}
@@ -58,7 +72,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       </header>
       {!isSupabaseConfigured && (
         <div className="border-b border-amber-400/30 bg-amber-400/10 px-4 py-2 text-center text-xs font-semibold text-amber-200">
-          DEMO MODE — Supabase is not connected. All data below is sample data stored in your browser only. Connect Supabase + your own Google/Shopify/WooCommerce keys for real stores.
+          DEMO MODE — Supabase is not connected. Login is not connected yet, and all data below is sample data stored in your browser only. Connect Supabase + your own Google/Shopify/WooCommerce keys for real stores. The free website audit still works — it fetches live pages.
         </div>
       )}
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">{children}</main>

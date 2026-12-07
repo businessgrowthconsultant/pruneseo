@@ -17,6 +17,7 @@ export default function Landing() {
   const [faqOpen, setFaqOpen] = useState<number | null>(0);
 
   const faqs = [
+    { q: "Can I audit any website, not just my store?", a: "Yes. The free website audit on this site is real: paste any link and it fetches that live page and scores its title, meta description, headings, images, links and more out of 100. It is not demo data — every number comes from the page itself. The catalog demo below it still uses sample store data." },
     { q: "What does PruneSEO do, in one sentence?", a: "It finds the dead products in your store and tells you what to do with each one — keep it, improve it, merge it, redirect it, hide it, or delete it. You approve every action. Nothing happens without you." },
     { q: "What is a “dead product”?", a: "A dead product is a product page that gets no Google clicks and no orders in 90 days. It still sits in Google, and Google still spends time crawling it. That wastes Google's time and hurts your good pages." },
     { q: "How is this different from dead-stock tools?", a: "Dead-stock tools only look at sales. They say: “This product did not sell, put it on sale.” PruneSEO also looks at Google traffic and Google index status. A product can sell slowly but still rank on Google and bring clicks. PruneSEO protects that product. A product can also sell zero and rank zero — that one should go. Sales alone cannot tell you that." },
@@ -48,10 +49,11 @@ export default function Landing() {
             Then it tells you, in plain words, what to do with each one. You approve. We apply it. You can undo it.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/demo" className="grad-btn rounded-full px-8 py-3.5 text-base font-bold shadow-xl shadow-fuchsia-900/50">▶ Try the live demo — free</Link>
+            <Link href="/audit" className="grad-btn rounded-full px-8 py-3.5 text-base font-bold shadow-xl shadow-fuchsia-900/50">🔍 Free website audit — any site</Link>
+            <Link href="/demo" className="rounded-full border border-white/25 bg-white/5 px-8 py-3.5 text-base font-bold hover:bg-white/10">▶ Try the live demo — free</Link>
             <Link href="/pricing" className="rounded-full border border-white/25 bg-white/5 px-8 py-3.5 text-base font-bold hover:bg-white/10">See pricing — from $49/mo</Link>
           </div>
-          <p className="mt-4 text-sm text-violet-300">14-day free trial · No card needed · Works with Shopify + WooCommerce</p>
+          <p className="mt-4 text-sm text-violet-300">14-day free trial · No card needed · Works with Shopify + WooCommerce · The free audit is real — paste any link and it checks that live page.</p>
 
           {/* Live demo preview */}
           <div className="glass mx-auto mt-12 max-w-5xl rounded-3xl p-4 text-left shadow-2xl sm:p-6">

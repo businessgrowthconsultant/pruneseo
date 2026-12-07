@@ -13,6 +13,26 @@ PruneSEO joins **Google Search Console** data (clicks, impressions, index status
 
 Dead-stock tools (Dead Stock Radar, PruneKit, Driftclear, GhostStock) only look at sales and suggest discounts. PruneSEO also looks at Google traffic and index status — so a slow seller that ranks is protected, and a dead page that Google still lists gets a redirect instead of a 404.
 
+## Real website audit — no demo data
+
+`/audit` is a REAL audit. Paste any website link and `app/api/audit/route.ts` fetches
+that live page server-side (10s timeout, browser user-agent, max 2 MB HTML, http/https
+only, private/local addresses blocked) and scores it 0–100 across 13 checks: title,
+meta description, H1, heading structure, word count, images + alt text, internal links,
+canonical, viewport, Open Graph, charset, favicon, robots meta. Every number comes from
+the fetched page. Invalid URLs, unreachable sites, timeouts and non-HTML links return an
+honest error — never a made-up score. No API key, no paid service.
+
+## Real login — Supabase Auth
+
+`/login` and `/signup` use real Supabase Auth (email + password). When the Supabase env
+vars are missing, both pages say so honestly — "Login is not connected yet" — and the
+buttons are disabled. No demo account, no fake logged-in user, ever. When Supabase is
+connected, a signed-in user sees their own audit history on the dashboard (`/app`),
+and each audit they run is saved to the `public.audits` table (see `supabase/schema.sql`).
+Run the schema in the Supabase SQL editor to create that table. Audits run without
+logging in are never stored.
+
 ## Run it
 
 ```bash

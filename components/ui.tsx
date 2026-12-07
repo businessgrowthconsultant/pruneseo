@@ -30,6 +30,7 @@ export function SiteNav() {
           <span className="text-xl font-black tracking-tight">Prune<span className="grad-text">SEO</span></span>
         </Link>
         <nav className="hidden items-center gap-6 text-sm font-medium text-violet-200 md:flex">
+          <Link href="/audit" className="font-bold text-fuchsia-300 hover:text-white">Free Website Audit</Link>
           <Link href="/#how" className="hover:text-white">How it works</Link>
           <Link href="/#compare" className="hover:text-white">Why PruneSEO</Link>
           <Link href="/pricing" className="hover:text-white">Pricing</Link>
@@ -44,7 +45,7 @@ export function SiteNav() {
       </div>
       {open && (
         <div className="space-y-1 border-t border-white/10 px-4 py-3 text-sm md:hidden">
-          {[{ h: "/#how", l: "How it works" }, { h: "/#compare", l: "Why PruneSEO" }, { h: "/pricing", l: "Pricing" }, { h: "/demo", l: "Live demo" }, { h: "/#faq", l: "FAQ" }, { h: "/login", l: "Log in" }, { h: "/app", l: "Open the app" }].map((x) => (
+          {[{ h: "/audit", l: "🔍 Free Website Audit" }, { h: "/#how", l: "How it works" }, { h: "/#compare", l: "Why PruneSEO" }, { h: "/pricing", l: "Pricing" }, { h: "/demo", l: "Live demo" }, { h: "/#faq", l: "FAQ" }, { h: "/login", l: "Log in" }, { h: "/app", l: "Open the app" }].map((x) => (
             <Link key={x.h} href={x.h} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 hover:bg-white/10">{x.l}</Link>
           ))}
         </div>
@@ -65,6 +66,7 @@ export function SiteFooter() {
         <div>
           <p className="font-bold">Product</p>
           <ul className="mt-2 space-y-1 text-sm text-violet-300">
+            <li><Link href="/audit" className="hover:text-white">Free website audit</Link></li>
             <li><Link href="/demo" className="hover:text-white">Live demo</Link></li>
             <li><Link href="/pricing" className="hover:text-white">Pricing</Link></li>
             <li><Link href="/app" className="hover:text-white">Dashboard</Link></li>

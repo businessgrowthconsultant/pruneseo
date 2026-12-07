@@ -71,6 +71,21 @@ create table if not exists public.action_history (
   created_at timestamptz default now()
 );
 
+-- Website audits: one row per real audit a user runs (from /api/audit).
+-- Saved by the signed-in user's browser after a successful audit.
+create table if not exists public.audits (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  url text not null,
+  final_url text,
+  score integer not null,
+  grade text not null,
+  title text,
+  word_count integer default 0,
+  checks jsonb default '[]'::jsonb,
+  audited_at timestamptz default now()
+);
+
 -- Waitlist / checkout-interest (public insert only; no public read).
 create table if not exists public.waitlist (
   id uuid primary key default gen_random_uuid(),
@@ -86,6 +101,7 @@ alter table public.stores enable row level security;
 alter table public.products enable row level security;
 alter table public.dispositions enable row level security;
 alter table public.action_history enable row level security;
+alter table public.audits enable row level security;
 alter table public.waitlist enable row level security;
 
 create policy "users see own profile" on public.profiles for all using (auth.uid() = id);
@@ -93,6 +109,7 @@ create policy "users manage own stores" on public.stores for all using (auth.uid
 create policy "users manage own products" on public.products for all using (auth.uid() = user_id);
 create policy "users manage own dispositions" on public.dispositions for all using (auth.uid() = user_id);
 create policy "users see own history" on public.action_history for all using (auth.uid() = user_id);
+create policy "users manage own audits" on public.audits for all using (auth.uid() = user_id);
 create policy "anyone can join waitlist" on public.waitlist for insert with check (true);
 create policy "nobody reads waitlist publicly" on public.waitlist for select using (false);
 
