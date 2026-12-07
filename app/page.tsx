@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { SiteNav, SiteFooter, DemoBadge, DispositionBadge, WaitlistForm, CheckoutModal } from "../components/ui";
 import { usePrune } from "../lib/store";
 import { countByDisposition, DISPOSITION_META, type Disposition } from "../lib/disposition";
@@ -10,6 +11,15 @@ import { PLANS } from "../lib/plans";
 const ORDER: Disposition[] = ["Keep", "Enrich", "Merge", "Redirect", "Noindex-Draft", "Delete"];
 
 export default function Landing() {
+  const router = useRouter();
+  // Fallback for verification links that still land on / with a token hash
+  // (e.g. emails sent before the callback URL was added): hand the hash to
+  // /auth/callback instead of leaving the user on the homepage.
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash.includes("access_token")) {
+      router.replace(`/auth/callback${window.location.hash}`);
+    }
+  }, [router]);
   const { products, results, setCheckoutPlan } = usePrune();
   const counts = useMemo(() => countByDisposition(results), [results]);
   const totalClicks = products.reduce((s, p) => s + p.clicks90d, 0);

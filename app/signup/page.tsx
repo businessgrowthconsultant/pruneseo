@@ -22,7 +22,13 @@ export default function SignupPage() {
     setMsg("");
     const sb = getSupabase();
     if (!sb) { setBusy(false); setMsg("Sign-up is not connected yet."); return; }
-    const { data, error } = await sb.auth.signUp({ email, password });
+    const { data, error } = await sb.auth.signUp({
+      email,
+      password,
+      // Send the verification link to the live site, never localhost:
+      // without this Supabase falls back to its Site URL (localhost:3000).
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+    });
     setBusy(false);
     if (error) { setMsg("Sign-up failed: " + error.message); return; }
     if (data.session?.user) {
